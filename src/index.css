@@ -1,0 +1,602 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 40% 7%;
+    --foreground: 0 0% 98%;
+
+    --card: 225 34% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 225 34% 9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 335 82% 49%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 184 78% 34%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 225 26% 20%;
+    --muted-foreground: 0 0% 76%;
+
+    --accent: 184 80% 45%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 225 26% 24%;
+    --input: 225 26% 24%;
+    --ring: 335 82% 49%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 225 34% 9%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 335 82% 49%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 225 26% 20%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 225 26% 24%;
+    --sidebar-ring: 335 82% 49%;
+
+    --font-pixel: 'Pixelify Sans', 'Press Start 2P', system-ui;
+
+    /* Enhanced Squid Games Color Palette */
+    --squid-pink: 335 82% 49%;
+    --squid-pink-light: 335 82% 65%;
+    --squid-pink-dark: 335 82% 35%;
+    --squid-teal: 184 78% 34%;
+    --squid-teal-light: 184 78% 50%;
+    --squid-teal-dark: 184 78% 25%;
+    --squid-red: 0 84% 60%;
+    --squid-red-light: 0 84% 75%;
+    --squid-red-dark: 0 84% 45%;
+    --squid-black: 225 40% 7%;
+    --squid-black-light: 225 34% 12%;
+    --squid-black-dark: 225 40% 3%;
+  }
+
+  * {
+    @apply border-border;
+    font-family: 'Pixelify Sans', 'Press Start 2P', system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(8, 12, 24, 0.98) 50%, rgba(0, 0, 0, 0.95) 100%);
+    background-attachment: scroll;
+    cursor: none;
+  }
+
+  .custom-cursor {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: opacity 150ms ease, transform 150ms ease;
+  }
+
+  .custom-cursor--hidden {
+    opacity: 0;
+  }
+
+  .custom-cursor__outer,
+  .custom-cursor__inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+  }
+
+  .custom-cursor__outer {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(237, 27, 118, 0.75);
+    box-shadow: 0 0 16px rgba(237, 27, 118, 0.2);
+  }
+
+  .custom-cursor__inner {
+    width: 10px;
+    height: 10px;
+    background: rgba(237, 27, 118, 0.95);
+    box-shadow: 0 0 10px rgba(237, 27, 118, 0.8);
+  }
+
+  /* Mobile Performance Optimizations */
+  @media (max-width: 768px) {
+    body {
+      animation: none;
+      background-attachment: scroll;
+      background:
+        linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(8, 12, 24, 0.98) 50%, rgba(0, 0, 0, 0.95) 100%);
+      background-size: 100% 100%;
+    }
+
+    .neon-text-pink,
+    .neon-text-red,
+    .neon-text-teal {
+      animation: none;
+      text-shadow:
+        0 0 5px currentColor,
+        0 0 10px currentColor,
+        0 0 15px currentColor;
+    }
+
+    .cyber-grid {
+      opacity: 0.1;
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-cyber;
+  }
+
+  pre, code {
+    @apply font-code;
+  }
+}
+
+@layer components {
+  .squid-card {
+    background: linear-gradient(160deg, rgba(237, 27, 118, 0.14) 0%, rgba(8, 10, 20, 0.82) 44%, rgba(6, 123, 123, 0.14) 100%);
+    border: 1px solid rgba(237, 27, 118, 0.22);
+    backdrop-filter: blur(8px);
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-size: 44px 44px;
+  }
+
+  .glassmorphism {
+    background: rgba(8, 12, 24, 0.72);
+    border: 1px solid rgba(237, 27, 118, 0.16);
+    backdrop-filter: blur(10px);
+  }
+
+  .clip-slant {
+    clip-path: polygon(0 0, 96% 0, 100% 100%, 4% 100%);
+  }
+
+  .neon-text-red {
+    color: #ff4444;
+    text-shadow:
+      0 0 5px rgba(255, 68, 68, 0.8),
+      0 0 10px rgba(255, 68, 68, 0.6),
+      0 0 15px rgba(255, 68, 68, 0.4),
+      0 0 20px rgba(255, 68, 68, 0.2);
+    animation: none;
+  }
+
+  .neon-text-blue {
+    color: #22e8ff;
+    text-shadow:
+      0 0 5px rgba(34, 232, 255, 0.8),
+      0 0 10px rgba(34, 232, 255, 0.6),
+      0 0 15px rgba(34, 232, 255, 0.4),
+      0 0 20px rgba(34, 232, 255, 0.2);
+  }
+
+  .neon-text-purple {
+    color: #f87171;
+    text-shadow:
+      0 0 5px rgba(248, 113, 113, 0.8),
+      0 0 10px rgba(248, 113, 113, 0.6),
+      0 0 15px rgba(248, 113, 113, 0.4),
+      0 0 20px rgba(248, 113, 113, 0.2);
+  }
+
+  .neon-text-teal {
+    color: #0ad8d8;
+    text-shadow:
+      0 0 5px rgba(10, 216, 216, 0.8),
+      0 0 10px rgba(10, 216, 216, 0.6),
+      0 0 15px rgba(10, 216, 216, 0.4),
+      0 0 20px rgba(10, 216, 216, 0.2);
+  }
+
+  .neon-text-pink {
+    color: #ed1b76;
+    text-shadow:
+      0 0 5px rgba(237, 27, 118, 0.8),
+      0 0 10px rgba(237, 27, 118, 0.6),
+      0 0 15px rgba(237, 27, 118, 0.4),
+      0 0 20px rgba(237, 27, 118, 0.2);
+    animation: none;
+  }
+
+  .neon-border-red {
+    border-color: #ff3a6a;
+    box-shadow: 0 0 0 1px rgba(255, 58, 106, 0.32), 0 0 20px rgba(255, 58, 106, 0.3);
+  }
+
+  .neon-border-blue {
+    border-color: #22e8ff;
+    box-shadow: 0 0 0 1px rgba(34, 232, 255, 0.3), 0 0 20px rgba(34, 232, 255, 0.25);
+  }
+
+  .neon-border-purple {
+    border-color: #f87171;
+    box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.3), 0 0 20px rgba(248, 113, 113, 0.2);
+  }
+
+  .neon-border-teal {
+    border-color: #0ad8d8;
+    box-shadow: 0 0 0 1px rgba(10, 216, 216, 0.3), 0 0 20px rgba(10, 216, 216, 0.28);
+  }
+
+  .neon-border-pink {
+    border-color: #ed1b76;
+    box-shadow: 0 0 0 1px rgba(237, 27, 118, 0.3), 0 0 20px rgba(237, 27, 118, 0.3);
+  }
+
+  .cyber-grid {
+    display: none;
+  }
+
+  /* Squid Game Animated Shapes */
+  .squid-shape-float {
+    animation: float-slow 10s ease-in-out infinite;
+  }
+
+  .squid-shape-float-reverse {
+    animation: float-reverse 9.5s ease-in-out infinite;
+  }
+
+  .squid-shape-pulse {
+    animation: pulse-glow 4.5s ease-in-out infinite;
+  }
+
+  .squid-shape-drift-left {
+    animation: drift-left 20s ease-in-out infinite;
+  }
+
+  .squid-shape-drift-right {
+    animation: drift-right 18s ease-in-out infinite;
+  }
+
+  .squid-shape-spin {
+    animation: spin-slow 22s linear infinite;
+  }
+
+  .squid-shape-spin-reverse {
+    animation: spin-slow-reverse 24s linear infinite;
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-18px) rotate(4deg); }
+  }
+
+  @keyframes float-reverse {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(18px) rotate(-4deg); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.3; filter: drop-shadow(0 0 5px currentColor); }
+    50% { opacity: 0.6; filter: drop-shadow(0 0 15px currentColor); }
+  }
+
+  @keyframes drift-left {
+    0% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(-15px) translateY(-10px); }
+    50% { transform: translateX(-25px) translateY(5px); }
+    75% { transform: translateX(-10px) translateY(15px); }
+    100% { transform: translateX(0) translateY(0); }
+  }
+
+  @keyframes drift-right {
+    0% { transform: translateX(0) translateY(0); }
+    25% { transform: translateX(15px) translateY(10px); }
+    50% { transform: translateX(25px) translateY(-5px); }
+    75% { transform: translateX(10px) translateY(-15px); }
+    100% { transform: translateX(0) translateY(0); }
+  }
+
+  @keyframes spin-slow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes spin-slow-reverse {
+    0% { transform: rotate(45deg); }
+    100% { transform: rotate(405deg); }
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @keyframes text-shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  @keyframes border-pulse {
+    0%, 100% { border-color: rgba(237, 27, 118, 0.28); box-shadow: 0 0 8px rgba(237, 27, 118, 0.14); }
+    50% { border-color: rgba(10, 216, 216, 0.65); box-shadow: 0 0 24px rgba(10, 216, 216, 0.24); }
+  }
+
+  @keyframes scale-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+
+  /* Enhanced Squid Games Animations */
+  @keyframes background-shift {
+    0%, 100% { background-position: 0% 50%, 0% 50%, 0% 50%, 0% 50%, 0% 50%; }
+    50% { background-position: 100% 50%, 100% 50%, 100% 50%, 100% 50%, 100% 50%; }
+  }
+
+  @keyframes neon-flicker {
+    0%, 100% { text-shadow: 0 0 14px rgba(237, 27, 118, 0.62), 0 0 28px rgba(237, 27, 118, 0.45), 0 0 42px rgba(237, 27, 118, 0.3); }
+    50% { text-shadow: 0 0 18px rgba(237, 27, 118, 0.8), 0 0 36px rgba(237, 27, 118, 0.6), 0 0 54px rgba(237, 27, 118, 0.4); }
+  }
+
+  @keyframes danger-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 68, 68, 0.3), inset 0 0 20px rgba(255, 68, 68, 0.1); }
+    50% { box-shadow: 0 0 40px rgba(255, 68, 68, 0.6), inset 0 0 40px rgba(255, 68, 68, 0.2); }
+  }
+
+  @keyframes victory-glow {
+    0%, 100% { box-shadow: 0 0 30px rgba(10, 216, 216, 0.4), 0 0 60px rgba(237, 27, 118, 0.2); }
+    50% { box-shadow: 0 0 50px rgba(10, 216, 216, 0.7), 0 0 100px rgba(237, 27, 118, 0.4); }
+  }
+
+  @keyframes card-hover-lift {
+    0% { transform: translateY(0) scale(1); box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+    100% { transform: translateY(-12px) scale(1.03); box-shadow: 0 20px 40px rgba(237, 27, 118, 0.3), 0 0 60px rgba(10, 216, 216, 0.2); }
+  }
+
+  @keyframes button-glow {
+    0%, 100% { box-shadow: 0 0 14px rgba(237, 27, 118, 0.45); }
+    50% { box-shadow: 0 0 28px rgba(237, 27, 118, 0.7), 0 0 42px rgba(10, 216, 216, 0.3); }
+  }
+
+  /* Disable animations on mobile for better performance */
+  @media (max-width: 768px) {
+    .squid-shape-float,
+    .squid-shape-float-reverse,
+    .squid-shape-pulse,
+    .squid-shape-drift-left,
+    .squid-shape-drift-right,
+    .squid-shape-spin,
+    .squid-shape-spin-reverse {
+      animation: none;
+    }
+
+    .animate-border-pulse,
+    .animate-scale-pulse {
+      animation: none;
+    }
+
+    .squid-danger-zone,
+    .squid-game-alert,
+    .squid-victory-glow {
+      animation: none;
+    }
+
+    .card-hover-effect:hover {
+      transform: none;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .squid-button-primary:hover {
+      animation: none;
+      transform: none;
+    }
+
+    .cyber-grid {
+      display: none;
+    }
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(237, 27, 118, 0.3), transparent);
+    background-size: 200% 100%;
+    animation: text-shimmer 3s linear infinite;
+  }
+
+  .animate-border-pulse {
+    animation: border-pulse 5s ease-in-out infinite;
+  }
+
+  .animate-scale-pulse {
+    animation: scale-pulse 5.5s ease-in-out infinite;
+  }
+
+  .card-hover-effect {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .card-hover-effect:hover {
+    animation: card-hover-lift 0.6s forwards;
+  }
+
+  .squid-section-frame {
+    @apply squid-card rounded-2xl border border-squid-pink/30 px-4 py-6 sm:px-6 sm:py-8;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+      0 20px 50px rgba(0, 0, 0, 0.28),
+      0 0 30px rgba(237, 27, 118, 0.1);
+  }
+
+  .squid-symbol-divider {
+    @apply flex items-center justify-center gap-3 mt-4;
+  }
+
+  .squid-symbol-divider::before,
+  .squid-symbol-divider::after {
+    content: '';
+    width: 56px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(237, 27, 118, 0.7), transparent);
+  }
+
+  .squid-button-primary {
+    @apply font-cyber uppercase tracking-wider rounded clip-slant transition-all duration-300;
+    background: linear-gradient(95deg, rgba(237, 27, 118, 0.95), rgba(6, 123, 123, 0.95));
+    box-shadow: 0 0 14px rgba(237, 27, 118, 0.45);
+    animation: button-glow 8s ease-in-out infinite;
+  }
+
+  .squid-button-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    animation: button-glow 2s ease-in-out infinite;
+  }
+
+  .squid-button-outline {
+    @apply font-cyber uppercase tracking-wider rounded clip-slant transition-all duration-300 border-2 border-squid-teal;
+    background: rgba(6, 123, 123, 0.08);
+  }
+
+  .squid-button-outline:hover {
+    @apply neon-border-teal;
+    background: rgba(6, 123, 123, 0.18);
+  }
+
+  /* Squid Game Enhanced Effects */
+  .squid-danger-zone {
+    background: linear-gradient(45deg, rgba(237, 27, 118, 0.1), rgba(255, 0, 0, 0.05), rgba(237, 27, 118, 0.1));
+    border: 2px solid rgba(237, 27, 118, 0.3);
+    animation: danger-pulse 3s ease-in-out infinite;
+  }
+
+  .squid-elimination-text {
+    color: #ff4444;
+    text-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+    animation: text-flicker 2s infinite alternate;
+  }
+
+  @keyframes text-flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  .squid-game-alert {
+    background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(237, 27, 118, 0.1));
+    border: 2px solid rgba(255, 0, 0, 0.4);
+    animation: danger-pulse 2s ease-in-out infinite;
+  }
+
+  .squid-victory-glow {
+    animation: victory-glow 3s ease-in-out infinite;
+  }
+
+  .glitch {
+    position: relative;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .glitch::before {
+    left: 2px;
+    text-shadow: -1px 0 #fb7185;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim 3s infinite linear alternate-reverse;
+  }
+
+  .glitch::after {
+    left: -2px;
+    text-shadow: -1px 0 #22e8ff;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s 1s infinite linear alternate-reverse;
+  }
+
+  @keyframes glitch-anim {
+    0% {
+      clip: rect(28px, 9999px, 51px, 0);
+    }
+    5% {
+      clip: rect(77px, 9999px, 59px, 0);
+    }
+    10% {
+      clip: rect(25px, 9999px, 7px, 0);
+    }
+    15% {
+      clip: rect(90px, 9999px, 92px, 0);
+    }
+    20% {
+      clip: rect(91px, 9999px, 9px, 0);
+    }
+    25% {
+      clip: rect(54px, 9999px, 68px, 0);
+    }
+    30% {
+      clip: rect(56px, 9999px, 10px, 0);
+    }
+    35% {
+      clip: rect(0px, 9999px, 85px, 0);
+    }
+    40% {
+      clip: rect(75px, 9999px, 64px, 0);
+    }
+    45% {
+      clip: rect(95px, 9999px, 10px, 0);
+    }
+    50% {
+      clip: rect(61px, 9999px, 88px, 0);
+    }
+    55% {
+      clip: rect(7px, 9999px, 4px, 0);
+    }
+    60% {
+      clip: rect(25px, 9999px, 0px, 0);
+    }
+    65% {
+      clip: rect(2px, 9999px, 42px, 0);
+    }
+    70% {
+      clip: rect(8px, 9999px, 83px, 0);
+    }
+    75% {
+      clip: rect(82px, 9999px, 10px, 0);
+    }
+    80% {
+      clip: rect(43px, 9999px, 76px, 0);
+    }
+    85% {
+      clip: rect(31px, 9999px, 63px, 0);
+    }
+    90% {
+      clip: rect(89px, 9999px, 79px, 0);
+    }
+    95% {
+      clip: rect(57px, 9999px, 40px, 0);
+    }
+    100% {
+      clip: rect(11px, 9999px, 35px, 0);
+    }
+  }
+
+  @keyframes scan {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100%; }
+  }
+}
